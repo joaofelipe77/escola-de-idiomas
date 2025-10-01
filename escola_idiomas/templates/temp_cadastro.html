@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+</head>
+<body>
+    <h1>Cadastro de Aluno</h1>
+
+    {% if enviado %}
+        <h2>Dados recebidos:</h2>
+        <p><strong>Nome:</strong> {{ nome }}</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <p><strong>Telefone:</strong> {{ telefone }}</p>
+        <p><strong>Idioma escolhido:</strong> {{ idioma }}</p>
+        <p><a href="{% url 'cadastro' %}">Voltar ao formulário</a></p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <label>Nome:</label><br>
+            <input type="text" name="nome" required><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" required><br><br>
+
+            <label>Telefone:</label><br>
+            <input type="text" name="telefone"><br><br>
+
+            <label>Idioma de interesse:</label><br>
+            <select name="idioma">
+                <option>Inglês</option>
+                <option>Espanhol</option>
+                <option>Francês</option>
+                <option>Alemão</option>
+            </select><br><br>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    {% endif %}
+</body>
+</html>

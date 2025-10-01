@@ -1,0 +1,31 @@
+<h1>Escolha seus cursos de idiomas</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {% for nome, preco in cursos.items %}
+        <label>
+            <input type="checkbox" name="cursos" value="{{ nome }}"
+                {% for escolhido in cursos_escolhidos %}
+                    {% if escolhido.nome == nome %}checked{% endif %}
+                {% endfor %}>
+            {{ nome|title }} - R$ {{ preco }}
+        </label><br>
+    {% endfor %}
+    <button type="submit">Calcular</button>
+</form>
+
+{% if cursos_escolhidos %}
+    <h2>Você escolheu:</h2>
+    <ul>
+        {% for curso in cursos_escolhidos %}
+            <li>{{ curso.nome|title }} - R$ {{ curso.preco }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total: R$ {{ total }}</h3>
+
+    {% if desconto > 0 %}
+        <p><strong>Desconto aplicado (10%):</strong> - R$ {{ desconto }}</p>
+        <h3>Total com desconto: R$ {{ total_com_desconto }}</h3>
+    {% endif %}
+{% endif %}
